@@ -1,0 +1,320 @@
+<!DOCTYPE HTML>
+<!--
+	Massively by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html>
+	<head>
+		<title>Data visualization</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+<style>
+body {
+  background-color: #f4f7fb;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+.dashboard {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+  max-width: 1300px;
+  margin: 50px auto;
+  padding: 0 20px;
+}
+
+.video-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 25px;
+  border-radius: 25px; /* TV corners */
+  box-shadow: 0 10px 35px rgba(0,0,0,0.15);
+  width: 800px;
+  transition: transform 0.4s, box-shadow 0.4s;
+}
+
+.video-wrapper:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+}
+
+.video-wrapper .date {
+  font-size: 14px;
+  color: #888;
+  margin-bottom: 5px;
+}
+
+.video-wrapper h3 {
+  margin: 0 0 12px 0;
+  font-size: 24px;
+  color: #222;
+  text-align: center;
+}
+
+.video-wrapper p {
+  font-size: 16px;
+  color: #555;
+  margin-top: 15px; /* moved description below video */
+  line-height: 1.5;
+  text-align: center;
+}
+
+.video-container {
+  width: 100%;
+  padding: 5px;
+  border-radius: 15px; /* inner screen rounded */
+  background: #fff;
+  box-shadow: inset 0 4px 20px rgba(0,0,0,0.05);
+  margin-bottom: 0; /* removed margin because description is below */
+}
+
+.video-container video {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  display: block;
+}
+
+/* Pastel background colors close to white */
+.box1 { background: #fefefe; } /* almost white */
+.box2 { background: #fefcfb; } /* very light pink/cream */
+.box3 { background: #fdfdfd; } /* soft light grey/white */
+
+@media (max-width: 1300px) {
+  .video-wrapper {
+    width: 45%;
+  }
+}
+
+@media (max-width: 900px) {
+  .dashboard {
+    flex-direction: column;
+    gap: 30px;
+  }
+  .video-wrapper {
+    width: 90%;
+  }
+}
+/* Translation button with flag image */
+  #translateButton {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 6px;
+    font-size: 12px;
+    cursor: pointer;
+    border: 1px solid white;
+    border-radius: 4px;
+    background-color: white;
+    
+  }
+
+  #translateButton img {
+    width: 16px;
+    height: 12px;
+    object-fit: cover;
+  }
+
+  #translateButton:hover {
+    background-color: #e8f0fe;
+  }
+
+  main { padding: 20px; }
+</style>
+
+
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Header -->
+					<header id="header">
+						<a href="index.html" class="logo">Back to welcome Page</a>
+					</header>
+
+				<!-- Nav -->
+					<nav id="nav">
+						<ul class="links">
+							<li><a href="index.html">Python Projects</a></li>
+							<li class="active"><a href="generic.html">PowerBI Projects</a></li>
+							<li><a href="elements.html">Tableau Project</a></li>
+							<li><a href="Cleanig_SQL.html">SQL Project</a></li>
+						</ul>
+						<ul class="icons">
+							<li><a href="https://github.com/Arnold-Kelani" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
+							<li><a href="https://www.linkedin.com/in/arnold-kelani-237403212?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" 
+     class="icon brands fa-linkedin" 
+     target="_blank">
+    <span class="label">LinkedIn</span>
+  </a></li>
+							<li>
+  <a href="https://wa.me/+33744217780" 
+     class="icon brands fa-whatsapp" 
+     target="_blank">
+    <span class="label">WhatsApp</span>
+  </a>
+</li>
+</li>
+
+<li>
+
+    
+    <button id="translateButton">
+      <img id="flagImg" src="https://flagcdn.com/w20/fr.png" alt="France Flag">
+      <span id="flagText">FRA</span>
+    </button>
+  </div>
+
+</li>
+						</ul>
+					</nav>
+					<script>
+/* Translation dictionary: English ↔ French */
+
+const translations = {
+  "About the Project: The dataset provides key economic indicators from different countries between 2010 and 2023. It includes monthly data on inflation rates, GDP growth rates, unemployment rates, interest rates, and stock market index values.": "À propos du projet : L'ensemble de données fournit des indicateurs économiques clés de différents pays entre 2010 et 2023. Il comprend des données mensuelles sur les taux d'inflation, les taux de croissance du PIB, les taux de chômage, les taux d'intérêt et les valeurs des indices boursiers.",
+  "To build a career at the intersection of data analytics and business strategy, using data-driven insights to solve problems, optimize processes, and create business value.": "Construire une carrière à l’intersection de l’analyse de données et de la stratégie d’entreprise, en utilisant des informations basées sur les données pour résoudre les problèmes, optimiser les processus et créer de la valeur commerciale.",
+  "About the Project: The 'Kevin Cookie Company Financials' dataset consisted of an Excel spreadsheet in xlsx format.Sales data is from Canada, USA, Mexico, France, and Germany. The company produced six types of cookies.": "À propos du projet : L'ensemble de données « Données financières de Kevin Cookie Company » se composait d'une feuille de calcul Excel au format .xlsx. Les données de ventes proviennent du Canada, des États-Unis, du Mexique, de la France et de l'Allemagne. L'entreprise produisait six types de biscuits.",
+  "About the Project: The data analyzes the impact of player injuries on team performance across seven Premier League clubs from 2019 to 2023.It contains over 600 injury records to understand how player absences influence match results and individual performance metrics.": "À propos du projet : Les données analysent l'impact des blessures des joueurs sur les performances des équipes de sept clubs de Premier League de 2019 à 2023. Elles contiennent plus de 600 enregistrements de blessures pour comprendre comment les absences des joueurs influencent les résultats des matchs et les mesures de performance individuelle.",
+  "Back to welcome Page": "Retour à la page d'accueil",
+  "PowerBI Projects":"Les Projets PowerBI",
+  "Tableau Project":"Le Projet Tableau",
+  "SQL Project":"Le Projet SQL",
+  "Python Project":"Le Projet Python",
+  "Projects":"Les Projets",
+  "May, 2025":"Mai, 2025",
+  "Access The PowerBI Project":"Accéder au projet PowerBI"
+  
+};
+
+let currentLang = 'en';
+
+// Recursively translate all text nodes
+function translateTextNodes(node) {
+  node.childNodes.forEach(child => {
+    if (child.nodeType === 3) { // text node
+      const text = child.nodeValue.trim();
+      if (text.length > 0) {
+        if (currentLang === 'en' && translations[text]) {
+          child.nodeValue = translations[text];
+        } else if (currentLang === 'fr') {
+          const englishText = Object.keys(translations).find(key => translations[key] === text);
+          if (englishText) child.nodeValue = englishText;
+        }
+      }
+    } else if (child.nodeType === 1) {
+      translateTextNodes(child);
+    }
+  });
+}
+
+// Toggle translation and flag without replacing button
+function translatePage() {
+  translateTextNodes(document.body);
+  currentLang = currentLang === 'en' ? 'fr' : 'en';
+
+  const flagImg = document.getElementById('flagImg');
+  const flagText = document.getElementById('flagText');
+
+  if (currentLang === 'en') {
+    flagImg.src = "https://flagcdn.com/w20/fr.png";
+    flagImg.alt = "France Flag";
+    flagText.textContent = "FRA";
+  } else {
+    flagImg.src = "https://flagcdn.com/w20/gb.png";
+    flagImg.alt = "UK Flag";
+    flagText.textContent = "ENG";
+  }
+}
+
+// Attach click event
+document.getElementById('translateButton').addEventListener('click', translatePage);
+
+</script>
+
+
+				<!-- Main -->
+					<div id="main">
+
+						<!-- Post -->
+<div class="dashboard">
+
+  <div class="video-wrapper box1">
+    <span class="date">July, 2025</span>
+    <h3>Demostration 1: Global Economic Indicators</h3>
+    <div class="video-container">
+      <video autoplay muted loop controls>
+        <source src="images/video 1.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+    <p>About the Project: The dataset provides key economic indicators from different countries between 2010 and 2023. It includes monthly data on inflation rates, GDP growth rates, unemployment rates, interest rates, and stock market index values.
+    </p>
+  </div>
+<ul class="actions special">
+									<li><a href="https://app.powerbi.com/links/8dPV_N3lWr?ctid=672488e0-d004-4859-a645-9ecd3e55bf74&pbi_source=linkShare" class="button large">Access The PowerBI Project</a></li>
+								</ul>
+  <div class="video-wrapper box2">
+    <span class="date">March, 2025</span>
+    <h3>Demostration 2: Kevin Cookies Financials Report</h3>
+    <div class="video-container">
+      <video autoplay muted loop controls>
+        <source src="images/video 2.mp4" type="video/mp4">
+        
+      </video>
+    </div>
+    <p>About the Project: The 'Kevin Cookie Company Financials' dataset consisted of an Excel spreadsheet in xlsx format.Sales data is from Canada, USA, Mexico, France, and Germany. The company produced six types of cookies.
+    </p>
+  </div>
+<ul class="actions special">
+									<li><a href="https://app.powerbi.com/links/2OpNC3rE13?ctid=672488e0-d004-4859-a645-9ecd3e55bf74&pbi_source=linkShare&bookmarkGuid=f3122769-8638-4b90-8235-8a187a51434a" class="button large">Access The PowerBI Project</a></li>
+								</ul>
+  <div class="video-wrapper box3">
+    <span class="date">January, 2025</span>
+    <h3>Demostration 3: Impact of Player Injuries on Team Performance</h3>
+    <div class="video-container">
+      <video autoplay muted loop controls>
+        <source src="images/video 3.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+    <p>About the Project: The data analyzes the impact of player injuries on team performance across seven Premier League clubs from 2019 to 2023.It contains over 600 injury records to understand how player absences influence match results and individual performance metrics.
+    </p>
+  </div>
+<ul class="actions special">
+									<li><a href="https://app.powerbi.com/links/tp0XNSY1th?ctid=672488e0-d004-4859-a645-9ecd3e55bf74&pbi_source=linkShare&bookmarkGuid=266ae587-19ae-4564-9958-dfc8a0a8a836" class="button large">Access The PowerBI Project</a></li>
+								</ul>
+</div>
+
+
+</div>
+
+					</footer>
+
+				<!-- Copyright -->
+					<div id="copyright">
+						<ul><li></li><li><a href=></a></li></ul>
+					</div>
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/jquery.scrollex.min.js"></script>
+			<script src="assets/js/jquery.scrolly.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+	</body>
+</html>

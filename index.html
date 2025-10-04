@@ -1,0 +1,1054 @@
+<!DOCTYPE HTML>
+<!--
+	Massively by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html>
+	<head>
+		<title>Arnold Kelani Portfolio</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+		 <script defer src="https://pyscript.net/latest/pyscript.js"></script>
+		 <!-- Include CodeMirror -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.15/codemirror.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.15/theme/dracula.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.15/codemirror.min.js"></script>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+		<style>
+			
+    .circle {
+      width: 200px;         /* size of the circle */
+      height: 200px;
+      border-radius: 50%;   /* make it round */
+      overflow: hidden;     /* crop anything outside the circle */
+      margin: 50px auto;    /* center horizontally */
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+
+    .circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;    /* crop nicely inside circle */
+    }
+
+	body 
+
+        /* Optional TV bottom bezel */
+		
+/* Optional TV bottom bezel */
+  .tv-container::after {
+    content: "";
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150px;
+    height: 10px;
+    background: #222;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+  }
+
+  pre {
+    margin: 0;
+    padding: 20px;
+    border-radius: 12px;
+    background: #1e1e1e;
+    flex: 1; /* fill the container height */
+    overflow: auto;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+  }
+
+/* Focus ring like VS Code */
+textarea:focus {
+    border-color: #007acc;
+    box-shadow: 0 0 0 2px rgba(0, 122, 204, 0.5);
+}
+
+/* Placeholder style */
+textarea::placeholder {
+    color: #6a6a6a;
+    font-style: italic;
+}
+ 
+
+        /* Run button styling */
+        button {
+            display: block;
+            margin: 0 auto 20px auto;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background: #4a90e2;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+        button:hover {
+            background: #357abd;
+        }
+
+        /* Output container styling */
+        pre {
+            background: #111827;
+            color: #f0f0f0;
+            padding: 15px;
+            border-radius: 8px;
+            white-space: pre-wrap;
+            max-height: 600px;
+            overflow-y: auto;
+            border: 2px solid #4a90e2;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+		
+    
+   .dashboard {
+      background-color: #fff;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      max-width: 1200px; /* increased container width */
+      display: flex;
+      justify-content: center;
+      gap: 50px; /* more space between videos */
+      flex-wrap: wrap;
+    }
+
+    .video-wrapper {
+      display: flex;
+      flex-direction: column; /* title on top of video */
+      align-items: center;
+      width: 780px; /* increased width */
+    }
+
+    .video-wrapper h3 {
+      margin-bottom: 10px;
+      font-size: 20px;
+      text-align: center;
+    }
+
+    video {
+      width: 100%; /* fills wrapper width */
+      height: auto;
+      border-radius: 5px;
+      border: none;
+    }
+
+    @media (max-width: 1300px) {
+      .dashboard {
+        gap: 30px;
+      }
+      .video-wrapper {
+        width: 45%;
+      }
+    }
+
+    @media (max-width: 800px) {
+      .dashboard {
+        flex-direction: column;
+        gap: 20px;
+      }
+      .video-wrapper {
+        width: 90%;
+      }
+    }
+
+	/* Minimal top banner */
+  #banner {
+    display: none;
+    position: fixed;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 8px 12px;
+    background-color: #fff; /* subtle white */
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    font-size: 14px;
+    z-index: 1000;
+  }
+
+  #banner button {
+    margin-left: 5px;
+    padding: 4px 8px;
+    font-size: 13px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    cursor: pointer;
+    background-color: #f8f8f8;
+  }
+
+  #banner button:hover {
+    background-color: #e8e8e8;
+  }
+body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+
+
+
+  /* Translation button with flag image */
+  #translateButton {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 6px;
+    font-size: 12px;
+    cursor: pointer;
+    border: 1px solid white;
+    border-radius: 4px;
+    background-color: white;
+    
+  }
+
+  #translateButton img {
+    width: 16px;
+    height: 12px;
+    object-fit: cover;
+  }
+
+  #translateButton:hover {
+    background-color: #e8f0fe;
+  }
+
+  main { padding: 20px; }
+  </style>
+  
+		
+	</head>
+	<body class="is-preload">
+
+
+
+		<!-- Wrapper -->
+			<div id="wrapper" class="fade-in">
+
+				<!-- Intro -->
+					<div id="intro">
+						<h1><br />
+							
+							<div class="circle">
+    <img src="images/IMG_0088 (2).jpg" alt="My Picture">
+  </div>
+					
+						Arnold Kelani</h1>
+						<main>
+							<div>
+							
+							<p>Data Analyst skilled in Python, SQL, PowerBI and Tableau</p>
+					
+						<p>To build a career at the intersection of data analytics and business strategy, using data-driven insights to solve problems, optimize processes, and create business value. <a href=""></a> <a href=></a><br />
+						</div>
+						</main>
+						
+
+						
+						
+		
+
+				
+						<a href=></a></p>
+			
+						<ul class="actions">
+							<li><a href="#header" class="button icon solid solo fa-arrow-down scrolly">Continue</a></li>
+						</ul>
+					</div>
+
+				<!-- Header -->
+					<header id="header">
+						<a href="index.html" class="logo">Projects</a>
+					</header>
+
+				<!-- Nav -->
+					<nav id="nav">
+						<ul class="links">
+							<li class="active"><a href="index.html">Python Project</a></li>
+							<li><a href="generic.html">PowerBI Projects</a></li>
+							<li><a href="elements.html">Tableau Project</a></li>
+							<li><a href="Cleanig_SQL.html">SQL Project</a></li>
+							
+
+							
+						</ul>
+						<ul class="icons">
+							
+							<li><a href="https://github.com/Arnold-Kelani" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
+							<li><a href="https://www.linkedin.com/in/arnold-kelani-237403212?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" 
+     class="icon brands fa-linkedin" 
+     target="_blank">
+    <span class="label">LinkedIn</span>
+  </a></li>
+							<li>
+  <a href="https://wa.me/+33744217780" 
+     class="icon brands fa-whatsapp" 
+     target="_blank">
+    <span class="label">WhatsApp</span>
+  </a>
+
+</li>
+
+<li>
+
+    
+    <button id="translateButton">
+      <img id="flagImg" src="https://flagcdn.com/w20/fr.png" alt="France Flag">
+      <span id="flagText">FRA</span>
+    </button>
+  </div>
+
+</li>
+
+
+						</ul>
+					</nav>
+<script>
+/* Translation dictionary: English ↔ French */
+
+const translations = {
+  "Data Analyst skilled in Python, SQL, PowerBI and Tableau": "Analyste de données compétent en Python, SQL, PowerBI et Tableau",
+  "To build a career at the intersection of data analytics and business strategy, using data-driven insights to solve problems, optimize processes, and create business value.": "Construire une carrière à l’intersection de l’analyse de données et de la stratégie d’entreprise, en utilisant des informations basées sur les données pour résoudre les problèmes, optimiser les processus et créer de la valeur commerciale.",
+  "About The project:": "À propos du projet:",
+  "The Python Code:": "Le Code:",
+  "Demostration in Visual Code": "Demostration sur Visual Code:",
+  "Demostration in Jupyter Notebook": "Demostration sur Jupyter Notebook:",
+  "View Project in GitHub": "Voir le projet sur GitHub",
+  "Company: Offering a variety of delectable and healthy cookies for every occasion, Kevin Cookie Company is a world leader in the cookie business.": "Entreprise : Proposant une variété de biscuits délicieux et sains pour chaque occasion, Kevin Cookie Company est un leader mondial dans le secteur des biscuits.",
+  "The dataset: The 'Kevin Cookie Company Financials' dataset consisted of an excel spreadsheet saved in xlsx format. The dataset was connected to and loaded into Jupyter Notebook, and an in-depth analysis was conducted to better understand the nature of the company's activities and record structure. It was determined that the company has sales in five distinct countries across two continents: North America and Europe. The countries are: Canada, the United States, Mexico, France, and Germany. It was also revealed that the company only made six sorts of cookies: chocolate chip, white chocolate macadamia nut, oatmeal raisin, snickerdoodle, sugar, and fortune cookies.": "Base de données : « Données financières de l'entreprise Kevin Cookie » était constitué d'une feuille de calcul Excel enregistrée au format .xlsx. Ce jeu de données a été connecté et chargé dans Jupyter Notebook, et une analyse approfondie a été menée afin de mieux comprendre la nature des activités et la structure des enregistrements de l'entreprise. Il a été déterminé que l'entreprise réalise des ventes dans cinq pays distincts sur deux continents : l'Amérique du Nord et l'Europe. Ces pays sont : le Canada, les États-Unis, le Mexique, la France et l'Allemagne. Il a également été révélé que l'entreprise ne produisait que six sortes de biscuits : aux pépites de chocolat, au chocolat blanc et aux noix de macadamia, à l'avoine et aux raisins secs, au snickerdoodle, au sucre et aux fortune cookies.",
+  "Method Justification: The chosen data science methodologies are particularly appropriate for the dataset for numerous reasons:": "Justification de la méthode : Les méthodologies de science des données choisies sont particulièrement adaptées à l’ensemble de données pour de nombreuses raisons :",
+  "1. Data cleaning and preprocessing tackle missing values and inconsistencies through meticulous cleaning. It identifies outliers utilizing boxplots and statistical summaries. StandardScaler is employed to standardize data, thereby ensuring stability for PCA and clustering.": "1. Le nettoyage et le prétraitement des données corrigent les valeurs manquantes et les incohérences grâce à un nettoyage minutieux. Les valeurs aberrantes sont identifiées à l'aide de boîtes à moustaches et de résumés statistiques. StandardScaler est utilisé pour standardiser les données, garantissant ainsi la stabilité de l'ACP et du clustering.",
+  "2. Principal Component Analysis (PCA) diminishes dimensionality while preserving variance for enhanced financial insights. It retains components with eigenvalues exceeding 1, in accordance with the Kaiser Criterion.": "2. L'analyse en composantes principales (ACP) réduit la dimensionnalité tout en préservant la variance pour une meilleure compréhension financière. Elle conserve les composantes dont les valeurs propres sont supérieures à 1, conformément au critère de Kaiser.",
+  "3. K-Means clustering categorizes customers based on their financial performance.": "3. Le clustering K-Means catégorise les clients en fonction de leurs performances financières.",
+  "PowerBI Projects":"Les Projets PowerBI",
+  "Tableau Project":"Le Projet Tableau",
+  "SQL Project":"Le Projet SQL",
+  "Python Project":"Le Projet Python",
+  "Projects":"Les Projets",
+  "May, 2025":"Mai, 2025",
+};
+
+let currentLang = 'en';
+
+// Recursively translate all text nodes
+function translateTextNodes(node) {
+  node.childNodes.forEach(child => {
+    if (child.nodeType === 3) { // text node
+      const text = child.nodeValue.trim();
+      if (text.length > 0) {
+        if (currentLang === 'en' && translations[text]) {
+          child.nodeValue = translations[text];
+        } else if (currentLang === 'fr') {
+          const englishText = Object.keys(translations).find(key => translations[key] === text);
+          if (englishText) child.nodeValue = englishText;
+        }
+      }
+    } else if (child.nodeType === 1) {
+      translateTextNodes(child);
+    }
+  });
+}
+
+// Toggle translation and flag without replacing button
+function translatePage() {
+  translateTextNodes(document.body);
+  currentLang = currentLang === 'en' ? 'fr' : 'en';
+
+  const flagImg = document.getElementById('flagImg');
+  const flagText = document.getElementById('flagText');
+
+  if (currentLang === 'en') {
+    flagImg.src = "https://flagcdn.com/w20/fr.png";
+    flagImg.alt = "France Flag";
+    flagText.textContent = "FRA";
+  } else {
+    flagImg.src = "https://flagcdn.com/w20/gb.png";
+    flagImg.alt = "UK Flag";
+    flagText.textContent = "ENG";
+  }
+}
+
+// Attach click event
+document.getElementById('translateButton').addEventListener('click', translatePage);
+
+</script>
+				<!-- Main -->
+					<div id="main">
+
+						<!-- Featured Post -->
+							<article class="post featured">
+								<header class="major">
+									<span class="date">May, 2025</span>
+									<h2><a href="https://github.com/Arnold-Kelani/Kevin_Cookie_Financial_Report/blob/main/Kevin_Cookies%20(1).ipynb"><br />
+									Kevin cookies financial report project</a></h2>
+									<p>About The project:<br />
+					                <p>Company: Offering a variety of delectable and healthy cookies for every occasion, Kevin Cookie Company is a world leader in the cookie business.</p> 
+
+									<p>The dataset: The 'Kevin Cookie Company Financials' dataset consisted of an excel spreadsheet saved in xlsx format. The dataset was connected to and loaded into Jupyter Notebook, and an in-depth analysis was conducted to better understand the nature of the company's activities and record structure. It was determined that the company has sales in five distinct countries across two continents: North America and Europe. The countries are: Canada, the United States, Mexico, France, and Germany. It was also revealed that the company only made six sorts of cookies: chocolate chip, white chocolate macadamia nut, oatmeal raisin, snickerdoodle, sugar, and fortune cookies.
+</p> 
+<p>Method Justification: The chosen data science methodologies are particularly appropriate for the dataset for numerous reasons:</p>
+
+<p>1. Data cleaning and preprocessing tackle missing values and inconsistencies through meticulous cleaning. It identifies outliers utilizing boxplots and statistical summaries. StandardScaler is employed to standardize data, thereby ensuring stability for PCA and clustering.
+</p>
+<p>2. Principal Component Analysis (PCA) diminishes dimensionality while preserving variance for enhanced financial insights. It retains components with eigenvalues exceeding 1, in accordance with the Kaiser Criterion.</p>
+
+<p>3. K-Means clustering categorizes customers based on their financial performance.</p><br />
+									</p>
+								</header>
+								
+
+<h1>The Python Code:</h1>
+<p></p>
+
+<div class="tv-container">
+  <pre><code class="language-python">
+1. IMPORTING LIBRARIES AND MACHINE LEARNING TOOLS
+# Libraries
+import numpy as np 
+import pandas as pd 
+import matplotlib.pyplot as plt 
+import seaborn as sns
+
+# Machine learning tools
+from sklearn.linear_model import LinearRegression 
+from sklearn.linear_model import LogisticRegression 
+from sklearn.preprocessing import StandardScaler 
+from sklearn.decomposition import PCA 
+from sklearn.ensemble import RandomForestRegressor 
+from sklearn.metrics import r2_score
+from sklearn.metrics import mean_squared_error 
+from sklearn.cluster import KMeans 
+from sklearn.model_selection import train_test_split 
+from sklearn.preprocessing import LabelEncoder 
+from sklearn.preprocessing import StandardScaler
+
+2. LOADING DATASET AND CONVERT IT INTO A DATAFRAME
+
+# Loading dataset
+kevin_Cookies_data = "C:/Users/User/Downloads/Kevin Cookie Company Financials(Cookie Sales).csv"
+
+# Loading Our Data into  DataFrame
+df = pd.read_csv(kevin_Cookies_data, delimiter=",")
+# Read our DataFrame
+df
+
+3. DATA CLEANING
+
+# Display all the column names
+print(df.columns.tolist())
+
+There is too much spaces in some columns between the column's names and brackets. we should clean it up
+
+# remove leading/trailing spaces from all column names
+df.columns = df.columns.str.strip()
+
+# Display all column names again
+print(df.columns.tolist())
+# Display only one column
+df['Product']
+# Display the data types of each column
+display( df.dtypes)
+# Clean or remove dollar signs and commas
+columns_to_convert = ['Revenue per cookie', 'Cost per cookie', 'Revenue', 'Cost', 'Profit']
+df[columns_to_convert] = df[columns_to_convert].replace({'\\$': '', ',': ''}, regex=True).astype(float)
+# Display or check how our data looks like now
+display(df.head())
+# convert Date column into a proper datetime format
+df["Date"] = pd.to_datetime(df["Date"], dayfirst=True)
+
+# Display or check how our data looks like after converting Data column
+display(df.head())
+# Display data general informations after cleaning
+display(df.info())
+
+4. STATISTICAL ANALYSIS
+
+# Separate numerical and categorical variables
+numerical_cols = df.select_dtypes(include=["float64", "int64"]).columns.tolist()
+categorical_cols = df.select_dtypes(include=["object"]).columns.tolist()
+
+print(f"Numerical variables: {numerical_cols}")
+print(f"Categorical variables: {categorical_cols}")
+# Distribution of numerical variables
+plt.figure(figsize=(15, 10))
+for i, col in enumerate(numerical_cols, 1):
+    plt.subplot(3, 3, i)
+    sns.histplot(df[col], kde=True)
+    plt.title(f"Distribution of {col}")
+plt.tight_layout()
+plt.show()
+
+We make these graphs to:
+Understand the data: Are the numbers mostly small or big?
+
+Find mistakes: Are there any weird or wrong numbers ? (Maybe there’s a negative number in a column that shouldn’t have one (like negative sales).)
+
+Prepare for analysis: Make sure the data is ready to use.
+# Profit analysis by country
+plt.figure(figsize=(10, 6))
+sns.boxplot(x="Country", y="Profit", data=df)
+plt.title("Profit distribution by country")
+plt.xticks(rotation=45)
+plt.show()
+# Profit analysis by product
+plt.figure(figsize=(12, 6))
+sns.boxplot(x="Product", y="Profit", data=df)
+plt.title("Profit distribution by product")
+plt.xticks(rotation=45)
+plt.show()
+# Analysis of profit trend over time
+monthly_profit = df.groupby(["Year", "Month Number"])["Profit"].sum().reset_index()
+monthly_profit["YearMonth"] = monthly_profit["Year"].astype(str) + "-" + monthly_profit["Month Number"].astype(str).str.zfill(2)
+plt.figure(figsize=(14, 6))
+sns.lineplot(x="YearMonth", y="Profit", data=monthly_profit, marker="o")
+plt.title("Monthly profit trend")
+plt.xticks(rotation=90)
+plt.tight_layout()
+plt.show()
+# Seasonal analysis of sales and profits
+seasonal_analysis = df.groupby(['Month Name', 'Month Number']).agg({
+    'Units Sold': 'sum',
+    'Revenue': 'sum',
+    'Cost': 'sum',
+    'Profit': 'sum'
+}).reset_index()
+
+# Sort by month
+month_order = {
+    "January": 1,
+    "February": 2,
+    "March": 3,
+    "April": 4,
+    "May": 5,
+    "June": 6,
+    "July": 7,
+    "August": 8,
+    "September": 9,
+    "October": 10,
+    "November": 11,
+    "December": 12
+}
+seasonal_analysis['Month_Order'] = seasonal_analysis["Month Name"].map(month_order)
+seasonal_analysis = seasonal_analysis.sort_values("Month_Order")
+
+plt.figure(figsize=(14, 8))
+plt.subplot(2, 1, 1)
+sns.barplot(x='Month Name', y='Units Sold', data=seasonal_analysis, order=seasonal_analysis['Month Name'])
+plt.title('Monthly sales (units)')
+plt.xticks(rotation=45)
+
+plt.subplot(2, 1, 2)
+sns.barplot(x="Month Name", y="Profit", data=seasonal_analysis, order=seasonal_analysis["Month Name"])
+plt.title("Monthly profit")
+plt.xticks(rotation=45)
+plt.tight_layout()
+plt.show()
+
+print("\nSeasonal analysis of sales and profits:")
+display(seasonal_analysis[["Month Name", "Units Sold", "Profit"]])
+
+PCA helps reduce columns but keep the important info.
+
+1. We first scale the data.
+
+2. Then we run PCA.
+
+3. Finally, we check how many components we need to keep ~95% of the data's meaning.
+# 3. PRINCIPAL COMPONENT ANALYSIS (PCA)
+print("\n\n3. PRINCIPAL COMPONENT ANALYSIS (PCA)")
+print("------------------------------------------")
+
+# Select variables for PCA (exclude date-related variables)
+acp_features = ["Units Sold", "Revenue per cookie", "Cost per cookie", "Revenue", "Cost", "Profit"]
+
+# Standardize data
+scaler = StandardScaler()
+scaled_data = scaler.fit_transform(df[acp_features])
+
+# Apply PCA
+pca = PCA()
+pca_result = pca.fit_transform(scaled_data)
+
+# Analyze explained variance
+explained_variance = pca.explained_variance_ratio_
+cumulative_variance = np.cumsum(explained_variance)
+
+print("Variance explained by component:")
+for i, var in enumerate(explained_variance):
+    print(f"PC{i+1}: {var:.4f} ({cumulative_variance[i]:.4f} cumulated)")
+
+# Explained variance graph
+plt.figure(figsize=(10, 6))
+plt.bar(range(1, len(explained_variance) + 1), explained_variance, alpha=0.6, color="g", label="Individual variance")
+plt.step(range(1, len(cumulative_variance) + 1), cumulative_variance, where="mid", label="Cumulated variance")
+plt.axhline(y=0.95, color="r", linestyle="--", label="95% threshold")
+plt.xlabel("Principal components")
+plt.ylabel("Ratio of variance explained")
+plt.title("Variance explained by principal components")
+plt.legend(loc="best")
+plt.tight_layout()
+plt.show()
+
+
+K-Means Clustering is a method that groups similar data points together into clusters.
+
+"K" means the number of groups you want.
+
+The algorithm finds the best way to separate your data into these K groups.
+
+Each group is called a cluster.
+
+Why is it useful?
+To find patterns or hidden groups in your data.
+
+Helps you organize data when there are no labels.
+
+Example:
+A cookie company wants to group stores based on sales behavior — K-Means can help find which stores behave similarly."
+# 4. KMEANS CLUSTERING
+print("\n\n4. KMEANS CLUSTERING")
+print("-------------------------")
+
+# Using principal components for clustering
+X_cluster = pca_result
+
+# Determining the optimum number of clusters (elbow method)
+inertia = []
+k_range = range(1, 11)
+for k in k_range:
+    kmeans = KMeans(n_clusters=k, random_state=42, n_init=10)
+    kmeans.fit(X_cluster)
+    inertia.append(kmeans.inertia_)
+
+# Inertia graph (elbow method)
+plt.figure(figsize=(10, 6))
+plt.plot(k_range, inertia, "o-", markersize=8)
+plt.xlabel("Number of clusters (k)")
+plt.ylabel("Inertia")
+plt.title("Elbow method for determining the optimal number of clusters")
+plt.grid(True)
+plt.show()
+
+# Determine the optimal number of clusters (visually from the graph)
+optimal_k = 3 
+
+# Apply K-means with the optimal number of clusters
+kmeans = KMeans(n_clusters=optimal_k, random_state=42, n_init=10)
+clusters = kmeans.fit_predict(X_cluster)
+
+# Add cluster to original dataframe
+df["Cluster"] = clusters
+
+# Visualize clusters on the first two principal components
+plt.figure(figsize=(12, 10))
+sns.scatterplot(
+    x=pca_result[:, 0], y=pca_result[:, 1],
+    hue=clusters,
+    palette="viridis",
+    alpha=0.7,
+    s=100
+)
+plt.title(f'Clustering into {optimal_k} clusters (visualization on PC1 and PC2)')
+plt.xlabel(f'PC1 ({explained_variance[0]:.2%} of variance)')
+plt.ylabel(f'PC2 ({explained_variance[1]:.2%} of variance)')
+plt.legend(title='Cluster')
+plt.grid(True, linestyle='--', alpha=0.7)
+plt.tight_layout()
+plt.savefig('kmeans_clusters.png')
+plt.show()
+
+# Analyze cluster characteristics
+cluster_analysis = df.groupby('Cluster').agg({
+    'Units Sold': 'mean',
+    'Revenue per cookie': 'mean',
+    'Cost per cookie': 'mean',
+    'Revenue': 'mean',
+    'Cost': 'mean',
+    'Profit': 'mean',
+    'Product': lambda x: x.value_counts().index[0],
+    'Country': lambda x: x.value_counts().index[0]
+}).reset_index()
+
+print("\nAverage characteristics by cluster:")
+print(cluster_analysis)
+
+# Product distribution by cluster
+plt.figure(figsize=(14, 8))
+cluster_product = pd.crosstab(df['Cluster'], df['Product'])
+cluster_product.plot(kind='bar', stacked=True)
+plt.title('Product distribution by cluster')
+plt.xlabel('Cluster')
+plt.ylabel('Number of sales')
+plt.legend(title='Product', bbox_to_anchor=(1.05, 1), loc='upper left')
+plt.tight_layout()
+plt.savefig('cluster_product_distribution.png')
+plt.show()
+
+What is Predictive Modeling for Profit?
+It’s using math and machine learning to predict future profit based on past data.
+
+You build a model (like a calculator) that learns:
+
+"If we sell this many cookies at this cost... how much profit will we make?"
+
+Why is it useful?
+To plan better (e.g., how many cookies to bake).
+
+To see what affects profit the most (like cost, sales, or price).
+
+To make smart decisions for the future.
+
+# Predictive Modeling for Profit
+print("\n\n5. PREDICTIVE MODELING FOR PROFIT")
+print("----------------------------------------")
+
+# Encode text columns into numbers
+le_product = LabelEncoder()
+le_country = LabelEncoder()
+df['Product_encoded'] = le_product.fit_transform(df['Product'])
+df['Country_encoded'] = le_country.fit_transform(df['Country'])
+
+# Add seasonal (monthly) pattern features
+df['Month_Sin'] = np.sin(2 * np.pi * df['Month Number'] / 12)
+df['Month_Cos'] = np.cos(2 * np.pi * df['Month Number'] / 12)
+
+# Input features (X) and target value (y)
+X_features = ['Units Sold', 'Revenue per cookie', 'Cost per cookie',
+              'Product_encoded', 'Country_encoded', 'Month_Sin', 'Month_Cos']
+y_target = 'Profit'
+
+X = df[X_features]
+y = df[y_target]
+
+# Split into train and test sets (80/20)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# Model 1: Linear Regression
+print("\nModel 1: Linear Regression")
+linear_reg = LinearRegression()
+linear_reg.fit(X_train, y_train)
+y_pred_linear = linear_reg.predict(X_test)
+
+# Evaluate linear regression
+mse_linear = mean_squared_error(y_test, y_pred_linear)
+r2_linear = r2_score(y_test, y_pred_linear)
+print(f"MSE: {mse_linear:.2f}")
+print(f"R² (accuracy): {r2_linear:.4f}")
+
+# Coefficients (which features matter most)
+coefficients = pd.DataFrame({
+    'Feature': X_features,
+    'Coefficient': linear_reg.coef_
+})
+print("\nLinear Regression Coefficients:")
+print(coefficients.sort_values("Coefficient", ascending=False))
+
+# Model 2: Random Forest Regressor
+print("\nModel 2: Random Forest Regressor")
+rf_reg = RandomForestRegressor(n_estimators=100, random_state=42)
+rf_reg.fit(X_train, y_train)
+y_pred_rf = rf_reg.predict(X_test)
+
+# Evaluate random forest
+mse_rf = mean_squared_error(y_test, y_pred_rf)
+r2_rf = r2_score(y_test, y_pred_rf)
+print(f"MSE: {mse_rf:.2f}")
+print(f"R² (accuracy): {r2_rf:.4f}")
+
+# Feature importance chart
+feature_importance = pd.DataFrame({
+    'Feature': X_features,
+    'Importance': rf_reg.feature_importances_
+}).sort_values('Importance', ascending=False)
+
+print("\nFeature Importance (Random Forest):")
+print(feature_importance)
+
+# Plot 1: Feature Importance
+plt.figure(figsize=(9, 6))
+sns.barplot(x='Importance', y='Feature', data=feature_importance, color='skyblue')
+plt.title('What Factors Affect Profit Most (Random Forest)')
+plt.xlabel("Importance Score")
+plt.ylabel("Feature")
+plt.tight_layout()
+plt.show()
+
+# Plot 2: Actual vs Predicted Profit
+plt.figure(figsize=(9, 6))
+plt.scatter(y_test, y_pred_rf, alpha=0.6, color="teal")
+plt.plot([y.min(), y.max()], [y.min(), y.max()], 'r--')  # ideal prediction line
+plt.xlabel('Actual Profit')
+plt.ylabel('Predicted Profit')
+plt.title('Actual vs Predicted Profit (Random Forest)')
+plt.grid(True)
+plt.tight_layout()
+plt.show()
+
+Profit optimization means finding the best way to increase profit by adjusting different factors like:
+
+Price
+
+Cost
+
+Marketing
+
+Sales volume
+
+Product mix
+
+Why is it Important?
+Because the goal of any business is to make more money. Profit optimization helps you:
+
+Earn more without just selling more.
+
+Use resources better (like advertising budget).
+
+Set the best price to maximize profit (not just revenue).
+
+Find which products or countries bring the most profit.
+#  PROFIT OPTIMIZATION
+print("\n\n6. PROFIT OPTIMIZATION")
+print("-------------------------")
+
+# Product profitability analysis
+product_profitability = df.groupby('Product').agg({
+    'Units Sold': 'sum',
+    'Revenue': 'sum',
+    'Cost': 'sum',
+    'Profit': 'sum'
+}).reset_index()
+
+product_profitability['Profit_Margin'] = product_profitability['Profit'] / product_profitability['Revenue'] * 100
+product_profitability['ROI'] = product_profitability['Profit'] / product_profitability['Cost'] * 100
+
+print("\nProduct profitability analysis:")
+display(product_profitability.sort_values('Profit', ascending=False))
+
+# Visualize profitability by product
+plt.figure(figsize=(12, 6))
+sns.barplot(x='Product', y='Profit', data=product_profitability.sort_values('Profit', ascending=False))
+plt.title('Total profit by product')
+plt.xticks(rotation=45)
+plt.tight_layout()
+plt.savefig('product_profit.png')
+plt.show()
+
+# Country profitability analysis
+country_profitability = df.groupby('Country').agg({
+    'Units Sold': 'sum',
+    'Revenue': 'sum',
+    'Cost': 'sum',
+    'Profit': 'sum'
+}).reset_index()
+
+country_profitability['Profit_Margin'] = country_profitability['Profit'] / country_profitability['Revenue'] * 100
+country_profitability['ROI'] = country_profitability['Profit'] / country_profitability['Cost'] * 100
+
+print("\nCountry profitability analysis:")
+display(country_profitability.sort_values('Profit', ascending=False))
+
+# Analysis of most profitable product-country combinations
+product_country_profit = df.groupby(['Product', 'Country']).agg({
+    'Units Sold': 'sum',
+    'Revenue': 'sum',
+    'Cost': 'sum',
+    'Profit': 'sum'
+}).reset_index()
+
+product_country_profit['Profit_per_Unit'] = product_country_profit['Profit'] / product_country_profit['Units Sold']
+product_country_profit['Profit_Margin'] = product_country_profit['Profit'] / product_country_profit['Revenue'] * 100
+
+print("\nTop 10 most profitable product-country combinations:")
+display(product_country_profit.sort_values('Profit', ascending=False).head(10))
+
+
+
+
+# Visualize top 10 product-country combinations
+top10_combinations = product_country_profit.sort_values('Profit', ascending=False).head(10)
+top10_combinations['Product_Country'] = top10_combinations['Product'] + ' - ' + top10_combinations['Country']
+
+plt.figure(figsize=(14, 8))
+sns.barplot(x='Product_Country', y='Profit', data=top10_combinations)
+plt.title('Top 10 most profitable product-country combinations')
+plt.xticks(rotation=45, ha='right')
+plt.tight_layout()
+plt.savefig('top10_product_country_profit.png')
+plt.show()
+# 7. RECOMMENDATIONS FOR PROFIT OPTIMIZATION
+print("\n\n7. RECOMMENDATIONS FOR PROFIT OPTIMIZATION")
+print("------------------------------------------------")
+
+# Most profitable products
+top_products = product_profitability.sort_values("Profit_Margin", ascending=False)
+print("\nProducts with the highest margins:")
+display(top_products[["Product", "Profit_Margin", "Profit", "Units Sold"]])
+
+# Most profitable countries
+top_countries = country_profitability.sort_values("Profit_Margin", ascending=False)
+print("\nCountries with the highest margins:")
+display(top_countries[["Country", "Profit_Margin", "Profit", "Units Sold"]])
+
+# Best months
+best_months = seasonal_analysis.sort_values("Profit", ascending=False)
+print("\nMost profitable months:")
+display(best_months[["Month Name", "Profit", "Units Sold"]])
+
+# Recommendations based on customer segments
+print("\nRecommendations based on customer segments (clusters):")
+for i in range(optimal_k):
+    cluster_data = df[df["Cluster"] == i]
+    top_products_cluster = cluster_data.groupby("Product")["Profit"].sum().sort_values(ascending=False)
+    top_countries_cluster = cluster_data.groupby("Country")["Profit"].sum().sort_values(ascending=False)
+    
+    print(f"\nCluster {i}:")
+    print(f"Most profitable products: {', '.join(top_products_cluster.index[:2])}")
+    print(f"Most profitable countries: {', '.join(top_countries_cluster.index[:2])}")
+    print(f"Average profit: ${cluster_data['Profit'].mean():.2f}")
+    print(f"Number of sales: {len(cluster_data)}")
+
+# Analyze price optimization opportunities
+price_optimization = df.groupby(["Product", "Revenue per cookie"]).agg({
+    "Units Sold": "sum",
+    "Profit": "sum"
+}).reset_index()
+
+# Group by product to see the impact of different prices
+for product in df["Product"].unique():
+    product_data = price_optimization[price_optimization["Product"] == product]
+    if len(product_data) > 1:  # Only if we have different prices for the same product
+        display(f"\nPrice analysis for {product}:")
+        display(product_data.sort_values("Revenue per cookie"))
+
+# Summary of recommendations
+print("\n\nSUMMARY OF PROFIT OPTIMIZATION RECOMMENDATIONS:")
+print("1. Product focus: Concentrate marketing and production efforts on high-margin products.")
+print("2. Geographic expansion: Expand presence in the most profitable countries.")
+print("3. Seasonality: Plan promotions and increase inventory for the most profitable months.")
+print("4. Customer segmentation: Tailor marketing strategies to cluster characteristics.")
+print("5. Price optimization: Adjust prices according to demand sensitivity.")
+
+
+
+
+  </code></pre>
+  <div class="dashboard">
+	
+
+  <div class="dashboard">
+    <div class="video-wrapper">
+      <h3>Demostration in Visual Code</h3>
+      <video controls autoplay muted loop>
+        <source src="images/video 4.mp4" type="video/mp4">
+        
+      </video>
+    </div>
+
+    <div class="video-wrapper">
+      <h3>Demostration in Jupyter Notebook</h3>
+      <video controls autoplay muted loop>
+        <source src="images/video 5.mp4" type="video/mp4">
+        
+      </video>
+    </div>
+  </div>
+<ul class="actions special">
+									<li><a href="https://github.com/Arnold-Kelani/Kevin_Cookie_Financial_Report/blob/main/Kevin_Cookies%20(1).ipynb" class="button large">View Project in GitHub</a></li>
+								</ul>
+</div>
+
+
+                            
+</textarea>
+</div>
+
+
+							
+
+<script type="text/javascript">
+    const runButton = document.getElementById("runButton");
+    const codeArea = document.getElementById("code");
+    const output = document.getElementById("output");
+
+    runButton.addEventListener("click", async () => {
+        output.textContent = ""; // clear previous output
+        try {
+            await pyscript.run(codeArea.value, {
+                output: (text) => output.textContent += text + "\n"
+            });
+        } catch (err) {
+            output.textContent = "Error: " + err;
+        }
+    });
+</script>
+
+
+
+								
+							</article>
+
+								
+							</section>
+
+						<!-- Footer -->
+							
+
+					</div>
+
+				<!-- Footer -->
+					<footer id="footer">
+						
+						<section class="split contact">
+							<section class="alt">
+								<h3>Address</h3>
+								<p>Rennes, France<br />
+								</p>
+							</section>
+							<section>
+								<h3>Phone</h3>
+								<p><a href="#">+33744217780</a></p>
+							</section>
+							<section>
+								<h3>Email</h3>
+								<p><a href="#">kelaniarnold@gmail.com</a></p>
+							</section>
+							<section>
+								<h3>Social</h3>
+								<ul class="icons alt">
+									<li><a href="https://www.linkedin.com/in/arnold-kelani-237403212?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" 
+     class="icon brands fa-linkedin" 
+     target="_blank">
+    <span class="label">LinkedIn</span>
+  </a></li>
+									<li><a href="https://github.com/Arnold-Kelani" class="icon brands alt fa-github"><span class="label">GitHub</span></a></li>
+								</ul>
+							</section>
+						</section>
+					</footer>
+
+				<!-- Copyright -->
+					<div id="copyright">
+						<ul><li> </li><li><a href=></a></li></ul>
+					</div>
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/jquery.scrollex.min.js"></script>
+			<script src="assets/js/jquery.scrolly.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+			<!-- Prism JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/prism-python.min.js"></script>
+
+
+
+	</body>
+</html>

@@ -1,0 +1,478 @@
+<!DOCTYPE HTML>
+<!--
+	Massively by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html>
+	<head>
+		<title>Tableau Project</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+
+<style>
+.dashboard {
+      background-color: #fff;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      max-width: 1200px; /* increased container width */
+      display: flex;
+      justify-content: center;
+      gap: 50px; /* more space between videos */
+      flex-wrap: wrap;
+    }
+	.video-wrapper {
+      display: flex;
+      flex-direction: column; /* title on top of video */
+      align-items: center;
+      width: 780px; /* increased width */
+    }
+
+    .video-wrapper h3 {
+      margin-bottom: 10px;
+      font-size: 20px;
+      text-align: center;
+    }
+
+    video {
+      width: 80%; /* fills wrapper width */
+      height: auto;
+      border-radius: 5px;
+      border: none;
+    }
+
+    @media (max-width: 1300px) {
+      .dashboard {
+        gap: 30px;
+      }
+      .video-wrapper {
+        width: 45%;
+      }
+    }
+
+    @media (max-width: 800px) {
+      .dashboard {
+        flex-direction: column;
+        gap: 20px;
+      }
+      .video-wrapper {
+        width: 90%;
+      }
+    }
+
+.slideshow-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 25px;
+  border-radius: 25px; /* TV corners */
+  background: #fdfdfd; /* soft white */
+  box-shadow: 0 10px 35px rgba(0,0,0,0.15);
+  width: 800px;
+  transition: transform 0.4s, box-shadow 0.4s;
+}
+
+.slideshow-wrapper:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+}
+
+.slideshow-wrapper .date {
+  font-size: 14px;
+  color: #888;
+  margin-bottom: 5px;
+}
+
+.slideshow-wrapper h3 {
+  margin: 0 0 12px 0;
+  font-size: 24px;
+  color: #222;
+  text-align: center;
+}
+
+.slideshow-wrapper p {
+  font-size: 16px;
+  color: #555;
+  margin-top: 15px;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.slideshow {
+  max-width: 75%;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: inset 0 4px 20px rgba(0,0,0,0.05);
+}
+
+.slides {
+  display: none;
+  width: 100%;
+  border-radius: 10px;
+}
+
+/* Tableau Button */
+.tableau-button {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 28px;
+  background: #007acc;
+  color: #fff;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 12px;
+  font-size: 16px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  transition: background 0.3s, transform 0.3s;
+}
+
+.tableau-button:hover {
+  background: #005fa3;
+  transform: translateY(-2px);
+}
+
+
+h2 {
+text-align: center;
+margin-bottom: 20px;
+}
+table {
+width: 100%;
+border-collapse: collapse;
+background: #fff;
+box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+th, td {
+padding: 16px;
+border: 1px solid #e2e8f0;
+vertical-align: top;
+}
+th {
+background: #e0f2fe;
+text-align: left;
+}
+ul {
+margin: 0;
+padding-left: 20px;
+}
+li {
+margin-bottom: 6px;
+}
+/* Translation button with flag image */
+  #translateButton {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 6px;
+    font-size: 12px;
+    cursor: pointer;
+    border: 1px solid white;
+    border-radius: 4px;
+    background-color: white;
+    
+  }
+
+  #translateButton img {
+    width: 16px;
+    height: 12px;
+    object-fit: cover;
+  }
+
+  #translateButton:hover {
+    background-color: #e8f0fe;
+  }
+
+  main { padding: 20px; }
+</style>
+
+
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Header -->
+					<header id="header">
+						<a href="index.html" class="logo">Return to Welcome Page</a>
+					</header>
+
+				<!-- Nav -->
+					<nav id="nav">
+						<ul class="links">
+							<li><a href="index.html">Python Project</a></li>
+							<li><a href="generic.html">PowerBI Project</a></li>
+							<li class="active"><a href="elements.html">Tableau Project</a></li>
+							<li><a href="Cleanig_SQL.html">SQL Project</a></li>
+						</ul>
+						<ul class="icons">
+							
+							
+							<li><a href="https://github.com/Arnold-Kelani" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
+						<li>
+<a href="https://www.linkedin.com/in/arnold-kelani-237403212?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" 
+     class="icon brands fa-linkedin" 
+     target="_blank">
+    <span class="label">LinkedIn</span>
+  </a>
+</li>	
+							
+							<li>
+  <a href="https://wa.me/+33744217780" 
+     class="icon brands fa-whatsapp" 
+     target="_blank">
+    <span class="label">WhatsApp</span>
+  </a>
+</li>
+<li>
+
+    
+    <button id="translateButton">
+      <img id="flagImg" src="https://flagcdn.com/w20/fr.png" alt="France Flag">
+      <span id="flagText">FRA</span>
+    </button>
+  </div>
+
+</li>
+						</ul>
+					</nav>
+					<script>
+/* Translation dictionary: English ↔ French */
+
+const translations = {
+  "Data Analyst skilled in Python, SQL, PowerBI and Tableau": "Analyste de données compétent en Python, SQL, PowerBI et Tableau",
+  "To build a career at the intersection of data analytics and business strategy, using data-driven insights to solve problems, optimize processes, and create business value.": "Construire une carrière à l’intersection de l’analyse de données et de la stratégie d’entreprise, en utilisant des informations basées sur les données pour résoudre les problèmes, optimiser les processus et créer de la valeur commerciale.",
+  "Click on the slideshow to view the Tableau Project": "Pour Accéder au Project, cliquez sur le diaporama",
+  "Contains 16,598 video game records with sales data from 1980 to 2020.": "Contient 16 598 enregistrements de jeux vidéo avec des données de vente de 1980 à 2020.",
+  "Sales split by region: North America, Europe, Japan, Other, and Global.": "Ventes réparties par région : Amérique du Nord, Europe, Japon, Autres et Monde.",
+  "Nintendo leads significantly with ~1,786M units sold.": "Nintendo est largement en tête avec environ 1 786 millions d'unités vendues.",
+  "Followed by Electronic Arts (EA), Activision, Sony Computer Entertainment, and Ubisoft.": "Suivi par Electronic Arts (EA), Activision, Sony Computer Entertainment et Ubisoft.",
+  "Action dominates (~1,751M global sales).": "L'action domine (~1 751 millions de ventes mondiales).",
+  "Followed by Sports, Shooter, Role-Playing, and Platform games.": "Suivi par Sports, Shooter, Role-Playing, et Platform games",
+  "PS2 is the best-selling platform (~1,256M global sales).": "La PS2 est la plateforme la plus vendue (environ 1 256 millions de ventes mondiales).",
+  "Followed by Xbox 360, PS3, Wii, and DS.": "Suivi de Xbox 360, PS3,Wii, et DS",
+  "North America contributes the most (~0.26M per game).": "L’Amérique du Nord contribue le plus (~0,26 M par match).",
+  "Europe comes next (~0.15M per game).": "L’Europe vient ensuite (~0,15 M par match).",
+  "Japan lower (~0.08M), important for RPGs.": "Le Japon est inférieur (~0,08 M), important pour les RPG.",
+  "Other regions ~0.05M per game.": "Autres régions ~0,05 M par match.",
+  "Dataset Overview": "Aperçu de l'ensemble de données",
+  "Sales Distribution": "Répartition des ventes",
+
+  "Top Publishers": "Meilleurs éditeurs",
+  "Click on the slideshow to Access the Tableau Project":"Cliquez sur le diaporama pour accéder au projet Tableau",
+  "Top Genres": "Genres populaires",
+"Back to welcome Page": "Retour à la page d'accueil",
+"About the Project:":"À propos du projet:",
+  "Top Platforms": "meilleures plateformes",
+  "Return to Welcome Page": "Retour à la page d'accueil",
+  "PowerBI Projects":"Les Projets PowerBI",
+  "Tableau Project":"Le Projet Tableau",
+  "SQL Project":"Le Projet SQL",
+  "Python Project":"Le Projet Python",
+  "Projects":"Les Projets",
+  "May, 2025":"Mai, 2025",
+};
+
+let currentLang = 'en';
+
+// Recursively translate all text nodes
+function translateTextNodes(node) {
+  node.childNodes.forEach(child => {
+    if (child.nodeType === 3) { // text node
+      const text = child.nodeValue.trim();
+      if (text.length > 0) {
+        if (currentLang === 'en' && translations[text]) {
+          child.nodeValue = translations[text];
+        } else if (currentLang === 'fr') {
+          const englishText = Object.keys(translations).find(key => translations[key] === text);
+          if (englishText) child.nodeValue = englishText;
+        }
+      }
+    } else if (child.nodeType === 1) {
+      translateTextNodes(child);
+    }
+  });
+}
+
+// Toggle translation and flag without replacing button
+function translatePage() {
+  translateTextNodes(document.body);
+  currentLang = currentLang === 'en' ? 'fr' : 'en';
+
+  const flagImg = document.getElementById('flagImg');
+  const flagText = document.getElementById('flagText');
+
+  if (currentLang === 'en') {
+    flagImg.src = "https://flagcdn.com/w20/fr.png";
+    flagImg.alt = "France Flag";
+    flagText.textContent = "FRA";
+  } else {
+    flagImg.src = "https://flagcdn.com/w20/gb.png";
+    flagImg.alt = "UK Flag";
+    flagText.textContent = "ENG";
+  }
+}
+
+// Attach click event
+document.getElementById('translateButton').addEventListener('click', translatePage);
+
+</script>
+
+				<!-- Main -->
+					<div id="main">
+
+
+								<!-- Post -->
+
+	
+
+							<div class="dashboard">
+	
+
+  <div class="dashboard">
+    <div class="video-wrapper">
+      <h3></h3>
+      <div class="slideshow">
+      
+      <a href="https://public.tableau.com/app/profile/arnold.kelani/viz/Videogamesales_17568970330990/Feuille1" target="_blank">
+        <img class="slides" src="images/Feuille 1 (2).png" alt="Slide 1">
+      </a>
+      <a href="https://public.tableau.com/app/profile/arnold.kelani/viz/Videogamesales_17568970330990/Feuille2" target="_blank">
+        <img class="slides" src="images/Feuille 2 (1).png" alt="Slide 1">
+      </a>
+      <a href="https://public.tableau.com/app/profile/arnold.kelani/viz/Videogamesales_17568970330990/Feuille3" target="_blank">
+        <img class="slides" src="images/Feuille 3.png" alt="Slide 2">
+      </a>
+      <a href="https://public.tableau.com/app/profile/arnold.kelani/viz/Videogamesales_17568970330990/Feuille4" target="_blank">
+        <img class="slides" src="images/Feuille 4.png" alt="Slide 3">
+      </a>
+	  <a href="https://public.tableau.com/app/profile/arnold.kelani/viz/Videogamesales_17568970330990/Feuille5" target="_blank">
+        <img class="slides" src="images/Feuille 5.png" alt="Slide 2">
+      </a>
+      
+    </div>
+    </div>
+
+    <p>Click on the slideshow to Access the Tableau Project</p>
+
+    <!-- Live Tableau Button -->
+    
+
+
+<div class="dashboard">
+
+  <div class="slideshow-wrapper">
+    <span class="date"></span>
+    
+
+    <!-- Live Tableau Button -->
+    
+
+    <!-- Description and Insights -->
+	 <h2>About the Project:</h2>
+    
+    
+<table>
+<tr>
+<th>Section</th>
+<th>Details</th>
+</tr>
+<tr>
+<td>Dataset Overview</td>
+<td>
+<ul>
+<li>Contains 16,598 video game records with sales data from 1980 to 2020.</li>
+<li>Sales split by region: North America, Europe, Japan, Other, and Global.</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>Top Publishers</td>
+<td>
+<ul>
+<li>Nintendo leads significantly with ~1,786M units sold.</li>
+<li>Followed by Electronic Arts (EA), Activision, Sony Computer Entertainment, and Ubisoft.</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>Top Genres</td>
+<td>
+<ul>
+<li>Action dominates (~1,751M global sales).</li>
+<li>Followed by Sports, Shooter, Role-Playing, and Platform games.</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>Top Platforms</td>
+<td>
+<ul>
+<li>PS2 is the best-selling platform (~1,256M global sales).</li>
+<li>Followed by Xbox 360, PS3, Wii, and DS.</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>Sales Distribution</td>
+<td>
+<ul>
+<li>North America contributes the most (~0.26M per game).</li>
+<li>Europe comes next (~0.15M per game).</li>
+<li>Japan lower (~0.08M), important for RPGs.</li>
+<li>Other regions ~0.05M per game.</li>
+</ul>
+</td>
+</tr>
+</table>
+  </div>
+
+</div>
+
+<script>
+let index = 0;
+showSlides();
+
+function showSlides() {
+  let slides = document.getElementsByClassName("slides");
+  for (let i = 0; i < slides.length; i++) {
+    slides[i].style.display = "none";  
+  }
+  index++;
+  if (index > slides.length) { index = 1 }    
+  slides[index-1].style.display = "block";  
+  setTimeout(showSlides, 2000); // Change every 2 seconds
+}
+</script>
+
+
+						
+						
+						
+						
+					</div>
+
+				
+				<!-- Copyright -->
+					<div id="copyright">
+						<ul><li></li><li><a href=></a></li></ul>
+					</div>
+					</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/jquery.scrollex.min.js"></script>
+			<script src="assets/js/jquery.scrolly.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+									</div>
+									
+	</body>
+</html>

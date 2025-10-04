@@ -1,0 +1,579 @@
+<!DOCTYPE HTML>
+<!--
+	Massively by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html>
+	<head>
+		<title>Tableau Project</title>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/sql-wasm.js"></script>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+
+		<!-- Prism for SQL highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/themes/prism.min.css" rel="stylesheet"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/prism-sql.min.js"></script>
+
+    <!-- Prism for SQL highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/themes/prism.min.css" rel="stylesheet"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/prism-sql.min.js"></script>
+
+ <style>
+      /* Container */
+      .projects-container {
+        display: flex;
+        flex-direction: column; /* stack vertically */
+        gap: 40px;
+        justify-content: center;
+        align-items: center;
+        margin: 50px auto;
+        max-width: 1200px;
+      }
+
+      /* TV-style project box */
+      .project-box {
+        width: 95%;
+        max-width: 1100px; /* wider like TV */
+        padding: 30px;
+        border-radius: 25px;
+        box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+      .project-box:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 18px 50px rgba(0,0,0,0.2);
+      }
+
+      /* Different soft pastel colors */
+      .tv1 { background: #fdfdfd; }     /* soft white */
+      .tv2 { background: #f9fafc; }     /* very light gray-blue */
+      .tv3 { background: #fcfbf9; }     /* very light beige */
+
+      .project-box .date {
+        font-size: 16px;
+        color: #777;
+        margin-bottom: 10px;
+      }
+      .project-box h2 {
+        font-size: 26px;
+        text-align: center;
+        margin-bottom: 20px;
+        color: #222;
+      }
+
+      /* Video TV styling */
+      .project-box video {
+        width: 100%;
+        max-height: 550px;
+        border-radius: 16px;
+        margin-bottom: 20px;
+        box-shadow: inset 0 4px 12px rgba(0,0,0,0.08);
+      }
+
+      /* Description */
+      .project-box p {
+        font-size: 17px;
+        color: #444;
+        line-height: 1.7;
+        text-align: left;
+        max-width: 900px;
+      }
+
+      /* SQL Code box */
+      .outer-box {
+        width: 100%;
+        margin-top: 20px;
+        padding: 16px;
+        border-radius: 14px;
+        background: #fafafa;
+        box-shadow: inset 0 3px 12px rgba(0,0,0,0.06);
+        max-height: 400px;
+        overflow-y: auto;
+      }
+      pre {
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      /* Tableau button */
+      .tableau-button {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 14px 26px;
+        background: #007acc;
+        color: #fff;
+        font-weight: bold;
+        border-radius: 12px;
+        text-decoration: none;
+        font-size: 16px;
+        transition: background 0.3s, transform 0.3s;
+      }
+      .tableau-button:hover {
+        background: #005fa3;
+        transform: translateY(-3px);
+      }
+
+
+
+      h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    th, td {
+      padding: 16px;
+      border: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+    th {
+      background: #e0f2fe;
+      text-align: left;
+    }
+    ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 6px;
+    }
+    /* Translation button with flag image */
+  #translateButton {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 6px;
+    font-size: 12px;
+    cursor: pointer;
+    border: 1px solid white;
+    border-radius: 4px;
+    background-color: white;
+    
+  }
+
+  #translateButton img {
+    width: 16px;
+    height: 12px;
+    object-fit: cover;
+  }
+
+  #translateButton:hover {
+    background-color: #e8f0fe;
+  }
+
+  main { padding: 20px; }
+    </style>
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Header -->
+					<header id="header">
+						<a href="index.html" class="logo">Return to Welcome Page</a>
+					</header>
+
+				<!-- Nav -->
+					<nav id="nav">
+						<ul class="links">
+							<li><a href="index.html">Python Project</a></li>
+							<li><a href="generic.html">PowerBI Project</a></li>
+							<li ><a href="elements.html">Tableau Project</a></li>
+                            <li class="active"><a href="Cleanig_SQL.html">SQL Project</a></li>
+						</ul>
+						<ul class="icons">
+							<li><a href="https://github.com/Arnold-Kelani" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
+							<li><a href="https://www.linkedin.com/in/arnold-kelani-237403212?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" 
+     class="icon brands fa-linkedin" 
+     target="_blank">
+    <span class="label">LinkedIn</span>
+  </a></li>
+							<li>
+  <a href="https://wa.me/+33744217780" 
+     class="icon brands fa-whatsapp" 
+     target="_blank">
+    <span class="label">WhatsApp</span>
+  </a>
+</li>
+<li>
+
+    
+    <button id="translateButton">
+      <img id="flagImg" src="https://flagcdn.com/w20/fr.png" alt="France Flag">
+      <span id="flagText">FRA</span>
+    </button>
+  </div>
+
+</li>
+					</nav>
+                    <script>
+/* Translation dictionary: English ↔ French */
+
+const translations = {
+  "Back to welcome Page": "Retour à la page d'accueil",
+  "The SQL Code:": "Le Code SQL:",
+  "Demostration video:":"Vidéo de démonstration :",
+  "Data Cleaning Workflow:":"Flux de travail de nettoyage des données:",
+  "Return to Welcome Page": "Retour à la page d'accueil",
+  "PowerBI Projects":"Les Projets PowerBI",
+  "Tableau Project":"Le Projet Tableau",
+  "SQL Project":"Le Projet SQL",
+  "Python Project":"Le Projet Python",
+  "Projects":"Les Projets",
+  "May, 2025":"Mai, 2025",
+};
+
+let currentLang = 'en';
+
+// Recursively translate all text nodes
+function translateTextNodes(node) {
+  node.childNodes.forEach(child => {
+    if (child.nodeType === 3) { // text node
+      const text = child.nodeValue.trim();
+      if (text.length > 0) {
+        if (currentLang === 'en' && translations[text]) {
+          child.nodeValue = translations[text];
+        } else if (currentLang === 'fr') {
+          const englishText = Object.keys(translations).find(key => translations[key] === text);
+          if (englishText) child.nodeValue = englishText;
+        }
+      }
+    } else if (child.nodeType === 1) {
+      translateTextNodes(child);
+    }
+  });
+}
+
+// Toggle translation and flag without replacing button
+function translatePage() {
+  translateTextNodes(document.body);
+  currentLang = currentLang === 'en' ? 'fr' : 'en';
+
+  const flagImg = document.getElementById('flagImg');
+  const flagText = document.getElementById('flagText');
+
+  if (currentLang === 'en') {
+    flagImg.src = "https://flagcdn.com/w20/fr.png";
+    flagImg.alt = "France Flag";
+    flagText.textContent = "FRA";
+  } else {
+    flagImg.src = "https://flagcdn.com/w20/gb.png";
+    flagImg.alt = "UK Flag";
+    flagText.textContent = "ENG";
+  }
+}
+
+// Attach click event
+document.getElementById('translateButton').addEventListener('click', translatePage);
+
+</script>
+
+				<!-- Main -->
+					<div id="main">
+
+
+								<!-- Post -->
+						 <section class="post">
+          <div class="projects-container">
+ <!-- TV 2 -->
+            <div class="project-box tv2">
+              <span class="date"></span>
+              <h2>The SQL Code:</h2>
+              <div class="outer-box">
+                <pre><code class="language-sql">
+----------------------- DATA CLEANING  -------------------------------
+---- To do:
+---- 1. Remove duplicate data
+---- 2. Standardize the data (looking into issues such as spelling...Etc)
+---- 3. Populate values
+---- 4. Remove unnecessary columns
+-------- we create a new table because we are going to make a lot of changes and to make sure that we dont do mistakes, we keep the previous table as a reference.----
+
+-- Display original data
+SELECT *
+FROM layoffs;
+
+-- Create staging table
+CREATE TABLE layoffs_staging
+LIKE layoffs;
+
+-- View or display our new table:
+SELECT *
+FROM layoffs_staging;
+
+-- Insert data into our new table (we use same data from the original table):
+INSERT INTO layoffs_staging
+SELECT *
+FROM layoffs;
+
+-- Display again to view our new table:
+SELECT *
+FROM layoffs_staging;
+
+---------------------- 1. Remove duplicate Data ------------------------
+-- 1. Identify duplicate data
+SELECT *,
+ROW_NUMBER() OVER (PARTITION BY company, location, industry, total_laid_off, percentage_laid_off, `date`, stage, country, funds_raised_millions) AS row_num
+FROM layoffs_staging;
+
+SELECT *
+FROM layoffs_staging
+WHERE company = 'Oda';
+
+-- Create a new staging table with row_num
+CREATE TABLE layoffs_staging2 (
+  company TEXT,
+  location TEXT,
+  industry TEXT,
+  total_laid_off INT DEFAULT NULL,
+  percentage_laid_off TEXT,
+  `date` TEXT,
+  stage TEXT,
+  country TEXT,
+  funds_raised_millions INT DEFAULT NULL,
+  row_num INT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- Display our new table:
+SELECT *
+FROM layoffs_staging2;
+
+-- Insert data with row numbers
+INSERT INTO layoffs_staging2
+SELECT *,
+ROW_NUMBER() OVER (PARTITION BY company, location, industry, total_laid_off, percentage_laid_off, `date`, stage, country, funds_raised_millions) AS row_num
+FROM layoffs_staging;
+
+-- Identify duplicates
+SELECT *
+FROM layoffs_staging2
+WHERE row_num > 1;
+
+-- Delete duplicates, keeping only one record
+SET SQL_SAFE_UPDATES = 0;
+
+DELETE
+FROM layoffs_staging2
+WHERE row_num > 1;
+
+SET SQL_SAFE_UPDATES = 1;
+
+-- Verify duplicates removed
+SELECT *
+FROM layoffs_staging2
+WHERE row_num > 1;
+
+-- Final check
+SELECT *
+FROM layoffs_staging2;
+
+----------------------- 2. Standardizing data ( we need to find issues and fix them ) ------------------------------
+
+-- Trim company names
+SELECT company, TRIM(company)
+FROM layoffs_staging2;
+
+SET SQL_SAFE_UPDATES = 0;
+
+UPDATE layoffs_staging2
+SET company = TRIM(company);
+
+SET SQL_SAFE_UPDATES = 1;
+
+-- Verify trim applied
+SELECT DISTINCT company
+FROM layoffs_staging2;
+
+-- Check industry column
+SELECT DISTINCT industry
+FROM layoffs_staging2
+ORDER BY 1;
+
+-- Fix "Crypto" misspellings
+SELECT *
+FROM layoffs_staging2
+WHERE industry LIKE 'Crypto%';
+
+UPDATE layoffs_staging2
+SET industry = 'Crypto'
+WHERE industry LIKE 'Crypto%';
+
+-- Verify fix
+SELECT DISTINCT industry
+FROM layoffs_staging2
+WHERE industry LIKE 'Crypto%';
+
+-- Standardize "United States" country values
+SELECT DISTINCT country, TRIM(TRAILING '.' FROM country)
+FROM layoffs_staging2
+ORDER BY 1;
+
+UPDATE layoffs_staging2
+SET country = TRIM(TRAILING '.' FROM country)
+WHERE country LIKE 'United States%';
+
+-- Verify fix
+SELECT DISTINCT country
+FROM layoffs_staging2
+ORDER BY 1;
+
+-- Convert date column from text to date
+SELECT `date`
+FROM layoffs_staging2;
+
+SELECT `date`,
+STR_TO_DATE(`date`, '%m/%d/%Y') AS formatted_date
+FROM layoffs_staging2;
+
+UPDATE layoffs_staging2
+SET `date` = STR_TO_DATE(`date`, '%m/%d/%Y');
+
+-- Verify date update
+SELECT `date`
+FROM layoffs_staging2;
+
+-- Change datatype to DATE
+ALTER TABLE layoffs_staging2
+MODIFY COLUMN `date` DATE;
+
+------------------------3. Populate  values into the blank  and null cell -----------------------------
+-- View data before populating
+SELECT *
+FROM layoffs_staging2;
+
+-- Replace NULL/blank with defaults
+SELECT
+    TRIM(company) AS company,
+    TRIM(location) AS location,
+    COALESCE(NULLIF(TRIM(industry), ''), 'Unknown') AS industry,
+    COALESCE(total_laid_off, 0) AS total_laid_off,
+    COALESCE(NULLIF(percentage_laid_off, ''), '0') AS percentage_laid_off,
+    COALESCE(NULLIF(TRIM(stage), ''), 'Unknown') AS stage,
+    COALESCE(funds_raised_millions, 0) AS funds_raised_millions
+FROM layoffs_staging2;
+
+----------------------- 4. Dropping Unnecessary Column --------------------------
+
+-- View before dropping row_num
+SELECT *
+FROM layoffs_staging2;
+
+ALTER TABLE layoffs_staging2
+DROP COLUMN row_num;
+
+-- Final view
+SELECT *
+FROM layoffs_staging2;
+
+                </code></pre>
+              </div>
+            </div>
+            <!-- TV 1 -->
+            <div class="project-box tv1">
+              <span class="date"></span>
+              <h2>Demostration video:</h2>
+              <video autoplay muted loop controls>
+                <source src="images/video 6.mp4" type="video/mp4">
+              </video>
+              
+            </div>
+
+           
+
+            <!-- TV 3 -->
+            <div class="project-box tv3">
+              <span class="date"></span>
+<h2>Data Cleaning Workflow:</h2>
+  <table>
+    <tr>
+      <th>Step</th>
+      <th>Description</th>
+    </tr>
+    <tr>
+      <td>1. Setup &amp; Preparation</td>
+      <td>
+        <ul>
+          <li>Created a staging table (<code>layoffs_staging</code>) from the original <code>layoffs</code> table to avoid altering the source data.</li>
+          <li>Inserted all original data into the staging table.</li>
+          <li>Created a second staging table (<code>layoffs_staging2</code>) to manage row numbers and duplicates.</li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <td>2. Removing Duplicates</td>
+      <td>
+        <ul>
+          <li>Used <code>ROW_NUMBER()</code> with <code>PARTITION BY</code> on key fields (company, location, industry, etc.) to identify duplicate rows.</li>
+          <li>Inserted results (with <code>row_num</code>) into <code>layoffs_staging2</code>.</li>
+          <li>Deleted records where <code>row_num &gt; 1</code>, keeping only unique rows.</li>
+          <li>Verified that duplicates were removed.</li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <td>3. Standardizing Data</td>
+      <td>
+        <ul>
+          <li>Trimmed whitespace from company names.</li>
+          <li>Standardized variations of “Crypto” into a single label <code>Crypto</code>.</li>
+          <li>Cleaned country values by fixing "United States." → "United States".</li>
+          <li>Converted text-based dates into proper SQL <code>DATE</code> format and updated column type.</li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <td>4. Populating Missing Values &amp; Dropping Columns</td>
+      <td>
+        <ul>
+          <li>Replaced blanks/NULLs with defaults (<code>Unknown</code>, 0, etc.).</li>
+          <li>Removed the helper column <code>row_num</code> after cleaning.</li>
+          <li>Verified the final cleaned dataset.</li>
+        </ul>
+      </td>
+    </tr>
+  </table>
+            </div>
+
+          </div>
+        </section>
+      </div>
+						
+						
+						
+						
+					</div>
+
+				
+				<!-- Copyright -->
+					<div id="copyright">
+						<ul><li></li><li><a href=></a></li></ul>
+					</div>
+					</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/jquery.scrollex.min.js"></script>
+			<script src="assets/js/jquery.scrolly.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+									</div>
+									
+	</body>
+</html>
